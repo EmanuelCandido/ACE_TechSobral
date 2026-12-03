@@ -53,7 +53,7 @@ Tratamento e análise das abas `produto` e `movimentacao` da base simulada do TE
 
 A loja Priscila Variedades, de Teresina, controla o estoque olhando as prateleiras todo dia. Não há registro de entradas, vendas ou correções, então a falta de um produto só é percebida quando ele já acabou. O TEC SOBRAL é um sistema web que registra cada movimentação, mostra quanto há de cada produto e avisa quando algo está acabando.
 
-Como a loja não tem histórico registrado, a equipe trabalha com a planilha `bases/bruta/Base_Simulada_TEC_SOBRAL_bruta.xlsx`, uma base simulada que imita o que o sistema guardaria. Ela tem seis abas:
+Como a loja não tem histórico registrado, a equipe trabalha com a planilha `bases/bruta/Base_Simulada_TEC_SOBRAL_bruta.xlsx`, uma base simulada, criada pela equipe, que imita o que o sistema guardaria. Ela tem seis abas:
 
 | Aba | Linhas | O que guarda |
 |---|---:|---|
