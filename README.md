@@ -2,8 +2,6 @@
 
 Trabalho da **ACE: Análise Inteligente de Dados**, 4º período do curso de Engenharia de Software do Centro Universitário Santo Agostinho (UNIFSA), Teresina, 2026.2. Professora responsável: Ma. Heloisa Guimarães Coelho.
 
-**Integrantes:** Arthur Andrade Lima, Emanuel Cândido da Silva Lima, Iago Franquel Freitas Sousa, João Pedro Melo Xavier e Rainan Araújo Coelho.
-
 Tratamento e análise das abas `produto` e `movimentacao` da base simulada do TEC SOBRAL, sistema web de controle de estoque pensado para a loja Priscila Variedades, de Teresina.
 
 ## Entrega
@@ -19,7 +17,7 @@ Tratamento e análise das abas `produto` e `movimentacao` da base simulada do TE
 | **Código do painel** | [app.py](app.py) e [painel/](painel) |
 | **Documento do projeto (1ª entrega)** | [docs/Documento_Projeto_TEC_SOBRAL.pdf](docs/Documento_Projeto_TEC_SOBRAL.pdf) |
 
-**Conteúdo:** [1. O projeto](#1-o-projeto) · [2. Resultado em números](#2-resultado-em-números) · [3. Como o trabalho evoluiu](#3-como-o-trabalho-evoluiu) · [4. Tratamento passo a passo](#4-tratamento-passo-a-passo) · [5. Decisões e por quê](#5-decisões-e-por-quê) · [6. O painel](#6-o-painel-streamlit) · [7. O que ainda não foi tratado](#7-o-que-ainda-não-foi-tratado) · [8. Como rodar](#8-como-rodar) · [9. A pipeline](#9-a-pipeline-pipelinepy) · [10. Estrutura do repositório](#10-estrutura-do-repositório)
+**Conteúdo:** [1. O projeto](#1-o-projeto) · [2. Resultado em números](#2-resultado-em-números) · [3. Como o trabalho evoluiu](#3-como-o-trabalho-evoluiu) · [4. Tratamento passo a passo](#4-tratamento-passo-a-passo) · [5. Decisões e por quê](#5-decisões-e-por-quê) · [6. O painel](#6-o-painel-streamlit) · [7. O que ainda não foi tratado](#7-o-que-ainda-não-foi-tratado) · [8. Como rodar](#8-como-rodar) · [9. A pipeline](#9-a-pipeline-pipelinepy) · [Equipe](#equipe)
 
 ---
 
@@ -295,30 +293,10 @@ python pipeline.py --planilha caminho/da/planilha.xlsx --saida outra_pasta
 
 ---
 
-## 10. Estrutura do repositório
+## Equipe
 
-```
-bases/
-    bruta/Base_Simulada_TEC_SOBRAL_bruta.xlsx    planilha original, com as 6 abas
-    tratadas/                                    bases geradas pela pipeline
-        produto_tratado.csv
-        movimentacao_tratada.csv
-        categoria.csv
-        Base_TEC_SOBRAL_tratada.xlsx
-        relatorio_pipeline.json
-notebooks/
-    DocumentoACE_Produto.ipynb                   tratamento da aba produto (Google Colab)
-    DocumentoACE_Movimentacao.ipynb              tratamento da aba movimentacao (Google Colab)
-pipeline.py                                      tratamento automático das duas abas
-app.py                                           entrada do painel e navegação
-painel/
-    dados.py                                     leitura das bases para o painel
-    tema.py                                      cores, gráficos e formatação em pt-BR
-    paginas/                                     as quatro telas do painel
-.streamlit/config.toml                           tema do painel
-docs/
-    Relatorio_ACE_TEC_SOBRAL.docx                relatório final da ACE
-    Documento_Projeto_TEC_SOBRAL.pdf             documento do projeto (1ª entrega)
-    prints/                                      telas do painel
-requirements.txt                                 bibliotecas necessárias
-```
+- Arthur Andrade Lima
+- Emanuel Cândido da Silva Lima
+- Iago Franquel Freitas Sousa
+- João Pedro Melo Xavier
+- Rainan Araújo Coelho
