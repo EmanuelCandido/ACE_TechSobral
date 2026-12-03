@@ -4,55 +4,22 @@ Trabalho da **ACE: Análise Inteligente de Dados**, 4º período do curso de Eng
 
 **Integrantes:** Arthur Andrade Lima, Emanuel Cândido da Silva Lima, Iago Franquel Freitas Sousa, João Pedro Melo Xavier e Rainan Araújo Coelho.
 
-**Painel online:** [acetechsobral.streamlit.app](https://acetechsobral.streamlit.app)
+Tratamento e análise das abas `produto` e `movimentacao` da base simulada do TEC SOBRAL, sistema web de controle de estoque pensado para a loja Priscila Variedades, de Teresina.
 
-Este repositório reúne os códigos, as bases de dados e a documentação do tratamento das abas `produto` e `movimentacao` da base simulada do TEC SOBRAL: os notebooks em que o tratamento foi desenvolvido, a pipeline que o repete de forma automática, as bases tratadas e um painel em Streamlit que apresenta os resultados.
+## Entrega
 
----
+| Item | Onde está |
+|---|---|
+| **Painel no Streamlit** | [acetechsobral.streamlit.app](https://acetechsobral.streamlit.app) |
+| **Relatório final** | [docs/Relatorio_ACE_TEC_SOBRAL.docx](docs/Relatorio_ACE_TEC_SOBRAL.docx) |
+| **Base de dados original** | [bases/bruta/Base_Simulada_TEC_SOBRAL_bruta.xlsx](bases/bruta/Base_Simulada_TEC_SOBRAL_bruta.xlsx) |
+| **Bases de dados tratadas** | [bases/tratadas/](bases/tratadas): produtos e movimentações em CSV e Excel, e o relatório de cada etapa |
+| **Notebooks do tratamento** | [Produto](notebooks/DocumentoACE_Produto.ipynb) e [Movimentação](notebooks/DocumentoACE_Movimentacao.ipynb), que também abrem no Colab: [produto](https://colab.research.google.com/github/EmanuelCandido/ACE_TechSobral/blob/main/notebooks/DocumentoACE_Produto.ipynb), [movimentação](https://colab.research.google.com/github/EmanuelCandido/ACE_TechSobral/blob/main/notebooks/DocumentoACE_Movimentacao.ipynb) |
+| **Pipeline de tratamento** | [pipeline.py](pipeline.py) |
+| **Código do painel** | [app.py](app.py) e [painel/](painel) |
+| **Documento do projeto (1ª entrega)** | [docs/Documento_Projeto_TEC_SOBRAL.pdf](docs/Documento_Projeto_TEC_SOBRAL.pdf) |
 
-## Estrutura do repositório
-
-```
-bases/
-    bruta/Base_Simulada_TEC_SOBRAL_bruta.xlsx    planilha original, com as 6 abas
-    tratadas/                                    bases geradas pela pipeline
-        produto_tratado.csv
-        movimentacao_tratada.csv
-        categoria.csv
-        Base_TEC_SOBRAL_tratada.xlsx
-        relatorio_pipeline.json
-notebooks/
-    DocumentoACE_Produto.ipynb                   tratamento da aba produto (Google Colab)
-    DocumentoACE_Movimentacao.ipynb              tratamento da aba movimentacao (Google Colab)
-pipeline.py                                      tratamento automático das duas abas
-app.py                                           entrada do painel e navegação
-painel/
-    dados.py                                     leitura das bases para o painel
-    tema.py                                      cores, gráficos e formatação em pt-BR
-    paginas/                                     as quatro telas do painel
-.streamlit/config.toml                           tema do painel
-docs/
-    Relatorio_ACE_TEC_SOBRAL.docx                relatório final da ACE
-    Documento_Projeto_TEC_SOBRAL.pdf             documento do projeto (1ª entrega)
-    prints/                                      telas do painel
-requirements.txt                                 bibliotecas necessárias
-```
-
----
-
-## Como rodar
-
-Precisa de Python 3.10 ou mais novo (testado com 3.12).
-
-```
-pip install -r requirements.txt
-python pipeline.py
-streamlit run app.py
-```
-
-O painel abre em `http://localhost:8501`. O segundo comando é opcional: as bases tratadas já estão em `bases/tratadas/`, e, se essa pasta for apagada, o painel gera as bases sozinho na primeira abertura.
-
-Os notebooks rodam no Google Colab e leem a planilha do Google Drive, na pasta `MyDrive/TrabalhoACE_TratamentodeDados`.
+**Conteúdo:** [1. O projeto](#1-o-projeto) · [2. Resultado em números](#2-resultado-em-números) · [3. Como o trabalho evoluiu](#3-como-o-trabalho-evoluiu) · [4. Tratamento passo a passo](#4-tratamento-passo-a-passo) · [5. Decisões e por quê](#5-decisões-e-por-quê) · [6. O painel](#6-o-painel-streamlit) · [7. O que ainda não foi tratado](#7-o-que-ainda-não-foi-tratado) · [8. Como rodar](#8-como-rodar) · [9. A pipeline](#9-a-pipeline-pipelinepy) · [10. Estrutura do repositório](#10-estrutura-do-repositório)
 
 ---
 
@@ -130,7 +97,7 @@ Exemplos do que foi encontrado:
 
 ### 3.2 Notebooks de tratamento
 
-O tratamento foi desenvolvido no Google Colab, em um notebook por aba, na pasta `notebooks/`. Cada etapa é uma função, com um texto antes explicando o que faz e por quê, e uma função `pipeline` chama todas na ordem. Os notebooks também geram os gráficos da análise, a normalização, a padronização e a matriz de correlação.
+O tratamento foi desenvolvido no Google Colab, em um notebook por aba, na pasta [`notebooks/`](notebooks). Cada etapa é uma função, com um texto antes explicando o que faz e por quê, e uma função `pipeline` chama todas na ordem. Os notebooks também geram os gráficos da análise, a normalização, a padronização e a matriz de correlação.
 
 Usando os notebooks, apareceram quatro limitações:
 
@@ -210,11 +177,93 @@ Tudo isso aparece no painel.
 | **Remover acentos e usar minúsculas** | É a forma mais simples de fazer `Camiseta básica` e `camiseta basica` serem o mesmo valor. O efeito colateral é que os nomes ficam sem acento na base tratada |
 | **Padronizar antes de remover duplicatas** | Linhas que só diferem na escrita (`SAIDA` e `saida`) também são repetições |
 | **Normalização e padronização só para análise** | A base tratada guarda os valores originais, que são os que o sistema usa. As escalas servem para comparar colunas, não para registrar o estoque |
-| **A pipeline repete os notebooks sem tratamentos novos** | O painel e os arquivos precisam mostrar os mesmos números que o grupo documentou. Os pontos ainda em aberto ficaram listados (seção 8), não corrigidos às escondidas |
+| **A pipeline repete os notebooks sem tratamentos novos** | O painel e os arquivos precisam mostrar os mesmos números que o grupo documentou. Os pontos ainda em aberto ficaram listados (seção 7), não corrigidos às escondidas |
 
 ---
 
-## 6. A pipeline (`pipeline.py`)
+## 6. O painel (Streamlit)
+
+O painel está publicado em [acetechsobral.streamlit.app](https://acetechsobral.streamlit.app) e mostra o tratamento e as duas bases para quem não vai abrir o código.
+
+### 6.1 Telas
+
+| Tela | O que mostra |
+|---|---|
+| **Visão geral** | Antes e depois de cada base, quatro números principais e a lista do que ainda não foi tratado |
+| **Tratamento** | Gráfico das linhas removidas por etapa, a tabela das etapas, normalização e padronização (min-max e z-score) e o download das bases tratadas |
+| **Produtos** | Filtros por categoria e nome; número de produtos, unidades, valor em estoque e produtos sem estoque; valor por categoria, compra × venda, distribuição do preço de venda, correlação e o cadastro tratado |
+| **Movimentações** | Filtros por tipo, categoria e produto; unidades que saíram, entraram e o saldo das correções; os 10 produtos mais movimentados, unidades por tipo, mapa de quantidade × saldo, correlação e a tabela tratada |
+
+| Visão geral | Tratamento |
+|---|---|
+| ![Tela Visão geral do painel](docs/prints/painel_visao_geral.png) | ![Tela Tratamento do painel](docs/prints/painel_tratamento.png) |
+| **Produtos** | **Movimentações** |
+| ![Tela Produtos do painel](docs/prints/painel_produtos.png) | ![Tela Movimentações do painel](docs/prints/painel_movimentacoes.png) |
+
+### 6.2 Decisões do painel
+
+- **Pensado para quem avalia o trabalho, no computador**, com tom de apresentação para cliente: o resultado primeiro e rótulos em português comum ("Preço de venda", não `preco_venda`). Nomes de coluna aparecem só nas tabelas e na tela de Tratamento, onde servem para conferir com os notebooks.
+- **Título do gráfico diz a conclusão** ("Maior valor: Utilidades domésticas") e é recalculado quando os filtros mudam.
+- **Nome da categoria no lugar do número.** As movimentações não têm a categoria, mas o milhar do código do produto é a categoria (4014 → 4) em 100% das linhas, inclusive nas 142 sem `id_produto`.
+- **Quantidade × saldo como mapa de densidade**, não como gráfico de dispersão: com 19 mil pontos sobrepostos, a dispersão esconde onde está a maioria.
+- **Visual sóbrio**: fundo quase branco, um azul de destaque, fonte IBM Plex Sans e uma cor fixa por tipo de movimentação (saída azul, entrada laranja, correção verde-água). A paleta foi testada para daltonismo. Cores e fonte ficam em `.streamlit/config.toml` e `painel/tema.py`.
+- **"Valores extremos"** é o nome usado em todo o painel para os outliers.
+
+### 6.3 Situações cobertas
+
+- **Pasta `bases/tratadas/` ausente:** o painel roda a pipeline sozinho na primeira abertura.
+- **Planilha ausente ou com abas renomeadas:** mensagem de erro dizendo o que falta e como conferir.
+- **Filtro sem resultado:** aviso com o botão "Limpar filtros". Se a busca for de um produto que saiu como valor extremo, o aviso explica isso.
+- **Filtro com poucos registros:** a correlação dá lugar a um aviso quando há menos de 3 registros.
+- **Pipeline rodada de novo:** o painel lê a versão nova sem precisar reiniciar.
+
+### 6.4 Versão publicada
+
+O app roda no Streamlit Community Cloud, ligado ao ramo `main` deste repositório: cada push atualiza o painel.
+
+No plano gratuito, o app dorme depois de um tempo sem visitas. Quem abrir nesse momento vê o botão "Yes, get this app back up!" e espera alguns segundos até o painel voltar.
+
+---
+
+## 7. O que ainda não foi tratado
+
+Pontos que o diagnóstico ou os notebooks encontraram e que continuam na base tratada:
+
+- **Data e hora** das movimentações continuam como texto, em três formatos: `2025-10-01 08:08:36` (16.530 linhas), `01/10/2025 08:26` (2.319) e só a data (412). Por isso o painel não tem gráfico por mês.
+- **152 movimentações** terminam com saldo negativo.
+- **393 movimentações** estão sem preço unitário e **142** sem o ID do produto.
+- **1.010 movimentações** são de produtos que saíram do cadastro como valores extremos.
+- **`estoque_minimo`** continua como texto, com valores como `sem` e `-` em 12 produtos.
+- **Cor e tamanho** ainda têm formas equivalentes separadas: `preto` e `preta`, `branco` e `branca`, `g` e `grande`.
+- **15 nomes** aparecem com mais de um código, somando 57 produtos (por exemplo, a camiseta básica tem 8 códigos, um por cor e tamanho). Pode ser só variação de cor ou tamanho, mas vale conferir.
+
+Os modelos de previsão de demanda e de alerta de falta de produto, previstos no documento do projeto, não foram feitos nesta etapa: eles precisam de uma data única por movimentação para montar a série no tempo.
+
+---
+
+## 8. Como rodar
+
+### No computador
+
+Precisa de Python 3.10 ou mais novo (testado com 3.12).
+
+```
+pip install -r requirements.txt
+python pipeline.py
+streamlit run app.py
+```
+
+O painel abre em `http://localhost:8501`. O segundo comando é opcional: as bases tratadas já estão em `bases/tratadas/`, e, se essa pasta for apagada, o painel gera as bases sozinho na primeira abertura.
+
+### Os notebooks, no Google Colab
+
+1. Salve `bases/bruta/Base_Simulada_TEC_SOBRAL_bruta.xlsx` no seu Google Drive, na pasta `MyDrive/TrabalhoACE_TratamentodeDados`.
+2. Abra o notebook pelo link da tabela [Entrega](#entrega).
+3. Rode as células de cima para baixo (*Ambiente de execução → Executar tudo*). A célula de leitura pede permissão para acessar o Drive.
+
+---
+
+## 9. A pipeline (`pipeline.py`)
 
 ```
 python pipeline.py
@@ -246,56 +295,30 @@ python pipeline.py --planilha caminho/da/planilha.xlsx --saida outra_pasta
 
 ---
 
-## 7. O painel (Streamlit)
+## 10. Estrutura do repositório
 
 ```
-streamlit run app.py
+bases/
+    bruta/Base_Simulada_TEC_SOBRAL_bruta.xlsx    planilha original, com as 6 abas
+    tratadas/                                    bases geradas pela pipeline
+        produto_tratado.csv
+        movimentacao_tratada.csv
+        categoria.csv
+        Base_TEC_SOBRAL_tratada.xlsx
+        relatorio_pipeline.json
+notebooks/
+    DocumentoACE_Produto.ipynb                   tratamento da aba produto (Google Colab)
+    DocumentoACE_Movimentacao.ipynb              tratamento da aba movimentacao (Google Colab)
+pipeline.py                                      tratamento automático das duas abas
+app.py                                           entrada do painel e navegação
+painel/
+    dados.py                                     leitura das bases para o painel
+    tema.py                                      cores, gráficos e formatação em pt-BR
+    paginas/                                     as quatro telas do painel
+.streamlit/config.toml                           tema do painel
+docs/
+    Relatorio_ACE_TEC_SOBRAL.docx                relatório final da ACE
+    Documento_Projeto_TEC_SOBRAL.pdf             documento do projeto (1ª entrega)
+    prints/                                      telas do painel
+requirements.txt                                 bibliotecas necessárias
 ```
-
-### 7.1 Telas
-
-| Tela | O que mostra |
-|---|---|
-| **Visão geral** | Antes e depois de cada base, quatro números principais e a lista do que ainda não foi tratado |
-| **Tratamento** | Gráfico das linhas removidas por etapa, a tabela das etapas, normalização e padronização (min-max e z-score) e o download das bases tratadas |
-| **Produtos** | Filtros por categoria e nome; número de produtos, unidades, valor em estoque e produtos sem estoque; valor por categoria, compra × venda, distribuição do preço de venda, correlação e o cadastro tratado |
-| **Movimentações** | Filtros por tipo, categoria e produto; unidades que saíram, entraram e o saldo das correções; os 10 produtos mais movimentados, unidades por tipo, mapa de quantidade × saldo, correlação e a tabela tratada |
-
-Os prints das quatro telas estão em `docs/prints/`.
-
-### 7.2 Decisões do painel
-
-- **Pensado para quem avalia o trabalho, no computador**, com tom de apresentação para cliente: o resultado primeiro e rótulos em português comum ("Preço de venda", não `preco_venda`). Nomes de coluna aparecem só nas tabelas e na tela de Tratamento, onde servem para conferir com os notebooks.
-- **Título do gráfico diz a conclusão** ("Maior valor: Utilidades domésticas") e é recalculado quando os filtros mudam.
-- **Nome da categoria no lugar do número.** As movimentações não têm a categoria, mas o milhar do código do produto é a categoria (4014 → 4) em 100% das linhas, inclusive nas 142 sem `id_produto`.
-- **Quantidade × saldo como mapa de densidade**, não como gráfico de dispersão: com 19 mil pontos sobrepostos, a dispersão esconde onde está a maioria.
-- **Visual sóbrio**: fundo quase branco, um azul de destaque, fonte IBM Plex Sans e uma cor fixa por tipo de movimentação (saída azul, entrada laranja, correção verde-água). A paleta foi testada para daltonismo. Cores e fonte ficam em `.streamlit/config.toml` e `painel/tema.py`.
-- **"Valores extremos"** é o nome usado em todo o painel para os outliers.
-
-### 7.3 Situações cobertas
-
-- **Pasta `bases/tratadas/` ausente:** o painel roda a pipeline sozinho na primeira abertura.
-- **Planilha ausente ou com abas renomeadas:** mensagem de erro dizendo o que falta e como conferir.
-- **Filtro sem resultado:** aviso com o botão "Limpar filtros". Se a busca for de um produto que saiu como valor extremo, o aviso explica isso.
-- **Filtro com poucos registros:** a correlação dá lugar a um aviso quando há menos de 3 registros.
-- **Pipeline rodada de novo:** o painel lê a versão nova sem precisar reiniciar.
-
-### 7.4 Versão publicada
-
-O painel está no Streamlit Community Cloud, em [acetechsobral.streamlit.app](https://acetechsobral.streamlit.app), ligado ao ramo `main` deste repositório: cada push atualiza o app.
-
-No plano gratuito, o app dorme depois de um tempo sem visitas. Quem abrir nesse momento vê o botão "Yes, get this app back up!" e espera alguns segundos até o painel voltar.
-
----
-
-## 8. O que ainda não foi tratado
-
-Pontos que o diagnóstico ou os notebooks encontraram e que continuam na base tratada:
-
-- **Data e hora** das movimentações continuam como texto, em três formatos: `2025-10-01 08:08:36` (16.530 linhas), `01/10/2025 08:26` (2.319) e só a data (412). Por isso o painel não tem gráfico por mês.
-- **152 movimentações** terminam com saldo negativo.
-- **393 movimentações** estão sem preço unitário e **142** sem o ID do produto.
-- **1.010 movimentações** são de produtos que saíram do cadastro como valores extremos.
-- **`estoque_minimo`** continua como texto, com valores como `sem` e `-` em 12 produtos.
-- **Cor e tamanho** ainda têm formas equivalentes separadas: `preto` e `preta`, `branco` e `branca`, `g` e `grande`.
-- **15 nomes** aparecem com mais de um código, somando 57 produtos (por exemplo, a camiseta básica tem 8 códigos, um por cor e tamanho). Pode ser só variação de cor ou tamanho, mas vale conferir.
