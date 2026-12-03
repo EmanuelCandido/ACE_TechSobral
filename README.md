@@ -107,12 +107,14 @@ O primeiro passo foi contar os problemas diretamente na planilha original, antes
 | Problema | Onde | Quantidade |
 |---|---|---|
 | Linhas repetidas | Movimentações e produtos | 40 e 4 |
-| Informação faltando | Código do produto, preço, cor e tamanho | 142, 400, 86 e 115 |
+| Informação faltando | ID do produto, preço, cor e tamanho | 142, 400, 86 e 115 |
 | Escrita diferente | Tipo de movimentação, cor e tamanho | 13 formas de escrever o tipo |
 | Preço ou data em formato diferente | Preços e datas | 1.015 preços e 2.913 datas |
 | Sinal errado | Quantidade das saídas | 175 |
 | Estoque abaixo de zero | Movimentações | 155 |
-| Valores muito fora do padrão | Movimentações e produtos | cerca de 1.032 |
+| Valores muito fora do padrão (z-score acima de 3) | Movimentações e produtos | 1.049 e 6 |
+
+As contagens são da planilha original, antes de qualquer correção. Por isso algumas diferem um pouco das etapas da seção 4, que trabalham sobre a base já sem repetições: no tratamento, o z-score é calculado de novo e remove 1.048 movimentações e 5 produtos.
 
 Exemplos do que foi encontrado:
 
@@ -123,7 +125,7 @@ Exemplos do que foi encontrado:
 
 ### 3.2 Notebooks de tratamento
 
-O tratamento foi desenvolvido no Google Colab, em um notebook por aba, na pasta [`notebooks/`](notebooks). Cada etapa é uma função, com um texto antes explicando o que faz e por quê, e uma função `pipeline` chama todas na ordem. Os notebooks também geram os gráficos da análise, a normalização, a padronização e a matriz de correlação.
+O tratamento foi desenvolvido no Google Colab, em um notebook por aba, na pasta [`notebooks/`](notebooks). Cada etapa é uma função, explicada em um texto antes dela ou em comentários no próprio código, e uma função `pipeline` chama todas na ordem. Os notebooks também geram os gráficos da análise, a normalização, a padronização e a matriz de correlação.
 
 Usando os notebooks, apareceram quatro limitações:
 
@@ -177,7 +179,7 @@ As etapas abaixo são as dos notebooks, na ordem em que rodam. A ordem importa: 
 | Conversão do preço unitário | Troca vírgula por ponto e converte para número | 1.015 preços convertidos. 400 ausentes ficam ausentes |
 | Remoção de valores extremos | Remove a linha se o z-score passar de 3 em `quantidade`, `preco_unitario` ou `saldo_apos` | 1.048 removidas (748 saídas, 299 entradas e 1 correção) |
 
-Na prática, os limites do z-score ficaram perto de 25,9 unidades, R$ 32,10 de preço e saldo 56.
+Na prática, os limites do z-score ficaram perto de 25,9 unidades, R$ 32,14 de preço e saldo 56.
 
 ### 4.3 Análise feita sobre as bases tratadas
 
@@ -230,7 +232,7 @@ O painel está publicado em [acetechsobral.streamlit.app](https://acetechsobral.
 
 - **Pensado para quem avalia o trabalho, no computador**, com tom de apresentação para cliente: o resultado primeiro e rótulos em português comum ("Preço de venda", não `preco_venda`). Nomes de coluna aparecem só nas tabelas e na tela de Tratamento, onde servem para conferir com os notebooks.
 - **Título do gráfico diz a conclusão** ("Maior valor: Utilidades domésticas") e é recalculado quando os filtros mudam.
-- **Nome da categoria no lugar do número.** As movimentações não têm a categoria, mas o milhar do código do produto é a categoria (4014 → 4) em 100% das linhas, inclusive nas 142 sem `id_produto`.
+- **Nome da categoria no lugar do número.** As movimentações não têm a categoria, mas o milhar do código do produto é a categoria (4014 → 4) em todas as linhas cujo produto está no cadastro. As 142 linhas sem `id_produto` são de três produtos que não estão no cadastro (cabo micro USB, kit panelinhas e ioiô): para elas, a categoria vem só do código e combina com o nome (Eletrônicos e Brinquedos).
 - **Quantidade × saldo como mapa de densidade**, não como gráfico de dispersão: com 19 mil pontos sobrepostos, a dispersão esconde onde está a maioria.
 - **Visual sóbrio**: fundo quase branco, um azul de destaque, fonte IBM Plex Sans e uma cor fixa por tipo de movimentação (saída azul, entrada laranja, correção verde-água). A paleta foi testada para daltonismo. Cores e fonte ficam em `.streamlit/config.toml` e `painel/tema.py`.
 - **"Valores extremos"** é o nome usado em todo o painel para os outliers.
@@ -255,7 +257,7 @@ Pontos que o diagnóstico ou os notebooks encontraram e que continuam na base tr
 
 - **Data e hora** das movimentações continuam como texto, em três formatos: `2025-10-01 08:08:36` (16.530 linhas), `01/10/2025 08:26` (2.319) e só a data (412). Por isso o painel não tem gráfico por mês.
 - **152 movimentações** terminam com saldo negativo.
-- **393 movimentações** estão sem preço unitário e **142** sem o ID do produto.
+- **393 movimentações** estão sem preço unitário e **142** sem o ID do produto. Essas 142 são de três produtos que não estão no cadastro: cabo micro USB, kit panelinhas e ioiô.
 - **1.010 movimentações** são de produtos que saíram do cadastro como valores extremos.
 - **`estoque_minimo`** continua como texto, com valores como `sem` e `-` em 12 produtos.
 - **Cor e tamanho** ainda têm formas equivalentes separadas: `preto` e `preta`, `branco` e `branca`, `g` e `grande`.
