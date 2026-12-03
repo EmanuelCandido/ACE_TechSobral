@@ -1,0 +1,107 @@
+{
+  "gerado_em": "2026-12-03T14:40:53",
+  "planilha": "Base_Simulada_TEC_SOBRAL_bruta.xlsx",
+  "produto": {
+    "linhas": 138,
+    "colunas": 13,
+    "etapas": [
+      {
+        "etapa": "Leitura",
+        "linhas_antes": 147,
+        "linhas_depois": 147,
+        "detalhe": "147 registros e 12 colunas na aba produto."
+      },
+      {
+        "etapa": "Padronização dos textos",
+        "linhas_antes": 147,
+        "linhas_depois": 147,
+        "detalhe": "Valores distintos em nome: 110 → 99; cor: 27 → 18; tamanho: 12 → 9."
+      },
+      {
+        "etapa": "Conversão dos preços",
+        "linhas_antes": 147,
+        "linhas_depois": 147,
+        "detalhe": "Valores no formato 'R$ 30,49' convertidos para número em preco_compra: 13; preco_venda: 14."
+      },
+      {
+        "etapa": "Remoção de duplicatas",
+        "linhas_antes": 147,
+        "linhas_depois": 143,
+        "detalhe": "4 linhas idênticas removidas."
+      },
+      {
+        "etapa": "Verificação de nulos",
+        "linhas_antes": 143,
+        "linhas_depois": 143,
+        "detalhe": "Mantidos 83 nulos em cor e 112 em tamanho: o atributo não se aplica a todo produto."
+      },
+      {
+        "etapa": "Remoção de valores extremos",
+        "linhas_antes": 143,
+        "linhas_depois": 138,
+        "detalhe": "5 produtos com |z| > 3 em quantidade_atual, preco_compra, preco_venda: caderno brochura 96 fls, esponja dupla face (pct 4), mochila escolar, mochila escolar, mochila escolar.",
+        "removidos": [
+          "caderno brochura 96 fls",
+          "esponja dupla face (pct 4)",
+          "mochila escolar",
+          "mochila escolar",
+          "mochila escolar"
+        ]
+      },
+      {
+        "etapa": "Valor em estoque",
+        "linhas_antes": 138,
+        "linhas_depois": 138,
+        "detalhe": "Nova coluna valor_total_estoque = quantidade_atual × preco_venda (total R$ 12.376,94)."
+      }
+    ]
+  },
+  "movimentacao": {
+    "linhas": 19261,
+    "colunas": 11,
+    "etapas": [
+      {
+        "etapa": "Leitura",
+        "linhas_antes": 20349,
+        "linhas_depois": 20349,
+        "detalhe": "20.349 registros e 11 colunas na aba movimentacao."
+      },
+      {
+        "etapa": "Padronização dos textos",
+        "linhas_antes": 20349,
+        "linhas_depois": 20349,
+        "detalhe": "Valores distintos em tipo: 13 → 6; nome_produto: 102 → 102."
+      },
+      {
+        "etapa": "Remoção de duplicatas",
+        "linhas_antes": 20349,
+        "linhas_depois": 20309,
+        "detalhe": "40 linhas idênticas removidas."
+      },
+      {
+        "etapa": "Unificação dos tipos",
+        "linhas_antes": 20309,
+        "linhas_depois": 20309,
+        "detalhe": "ent → entrada, venda → saida, ajuste → correcao. Restam 3 tipos: correcao, entrada, saida."
+      },
+      {
+        "etapa": "Correção do sinal",
+        "linhas_antes": 20309,
+        "linhas_depois": 20309,
+        "detalhe": "175 saídas com quantidade negativa passaram a positivas."
+      },
+      {
+        "etapa": "Conversão do preço unitário",
+        "linhas_antes": 20309,
+        "linhas_depois": 20309,
+        "detalhe": "1.015 preços com vírgula decimal convertidos; 400 preços ausentes mantidos sem estimativa."
+      },
+      {
+        "etapa": "Remoção de valores extremos",
+        "linhas_antes": 20309,
+        "linhas_depois": 19261,
+        "detalhe": "1.048 linhas com |z| > 3 em quantidade, preco_unitario, saldo_apos (748 saida, 299 entrada, 1 correcao)."
+      }
+    ]
+  }
+}
