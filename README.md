@@ -1,10 +1,21 @@
-# TEC SOBRAL: análise inteligente dos dados de estoque
+<div align="center">
 
-Trabalho da **ACE: Análise Inteligente de Dados**, 4º período do curso de Engenharia de Software do Centro Universitário Santo Agostinho (UNIFSA), Teresina, 2026.2. Professora responsável: Ma. Heloisa Guimarães Coelho.
+# TEC SOBRAL
 
-**Integrantes:** Arthur Andrade Lima, Emanuel Cândido da Silva Lima, Iago Franquel Freitas Sousa, João Pedro Melo Xavier e Rainan Araújo Coelho.
+**Análise inteligente dos dados de estoque da loja Priscila Variedades**
+
+[![Abrir o painel no Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://acetechsobral.streamlit.app)
+
+</div>
 
 Tratamento e análise das abas `produto` e `movimentacao` da base simulada do TEC SOBRAL, sistema web de controle de estoque pensado para a loja Priscila Variedades, de Teresina.
+
+- **Atividade:** ACE: Análise Inteligente de Dados
+- **Curso:** Engenharia de Software, 4º período, turma 2026.2
+- **Instituição:** Centro Universitário Santo Agostinho (UNIFSA), Teresina – PI
+- **Professora responsável:** Ma. Heloisa Guimarães Coelho
+- **Integrantes:** Arthur Andrade Lima, Emanuel Cândido da Silva Lima, Iago Franquel Freitas Sousa, João Pedro Melo Xavier e Rainan Araújo Coelho
+- **Ferramentas:** Python (pandas, NumPy, Matplotlib, Seaborn e Plotly), Google Colab e Streamlit
 
 ## Entrega
 
@@ -14,12 +25,27 @@ Tratamento e análise das abas `produto` e `movimentacao` da base simulada do TE
 | **Relatório final** | [docs/Relatorio_ACE_TEC_SOBRAL.docx](docs/Relatorio_ACE_TEC_SOBRAL.docx) |
 | **Base de dados original** | [bases/bruta/Base_Simulada_TEC_SOBRAL_bruta.xlsx](bases/bruta/Base_Simulada_TEC_SOBRAL_bruta.xlsx) |
 | **Bases de dados tratadas** | [bases/tratadas/](bases/tratadas): produtos e movimentações em CSV e Excel, e o relatório de cada etapa |
-| **Notebooks do tratamento** | [Produto](notebooks/DocumentoACE_Produto.ipynb) e [Movimentação](notebooks/DocumentoACE_Movimentacao.ipynb), que também abrem no Colab: [produto](https://colab.research.google.com/github/EmanuelCandido/ACE_TechSobral/blob/main/notebooks/DocumentoACE_Produto.ipynb), [movimentação](https://colab.research.google.com/github/EmanuelCandido/ACE_TechSobral/blob/main/notebooks/DocumentoACE_Movimentacao.ipynb) |
+| **Notebook: produtos** | [DocumentoACE_Produto.ipynb](notebooks/DocumentoACE_Produto.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/EmanuelCandido/ACE_TechSobral/blob/main/notebooks/DocumentoACE_Produto.ipynb) |
+| **Notebook: movimentações** | [DocumentoACE_Movimentacao.ipynb](notebooks/DocumentoACE_Movimentacao.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/EmanuelCandido/ACE_TechSobral/blob/main/notebooks/DocumentoACE_Movimentacao.ipynb) |
 | **Pipeline de tratamento** | [pipeline.py](pipeline.py) |
 | **Código do painel** | [app.py](app.py) e [painel/](painel) |
 | **Documento do projeto (1ª entrega)** | [docs/Documento_Projeto_TEC_SOBRAL.pdf](docs/Documento_Projeto_TEC_SOBRAL.pdf) |
 
-**Conteúdo:** [1. O projeto](#1-o-projeto) · [2. Resultado em números](#2-resultado-em-números) · [3. Como o trabalho evoluiu](#3-como-o-trabalho-evoluiu) · [4. Tratamento passo a passo](#4-tratamento-passo-a-passo) · [5. Decisões e por quê](#5-decisões-e-por-quê) · [6. O painel](#6-o-painel-streamlit) · [7. O que ainda não foi tratado](#7-o-que-ainda-não-foi-tratado) · [8. Como rodar](#8-como-rodar) · [9. A pipeline](#9-a-pipeline-pipelinepy) · [Equipe](#equipe)
+> [!NOTE]
+> O painel usa o plano gratuito do Streamlit e dorme depois de um tempo sem visitas. Se aparecer o botão **Yes, get this app back up!**, clique nele e espere alguns segundos até o painel voltar.
+
+**Sumário**
+
+- [1. O projeto](#1-o-projeto)
+- [2. Resultado em números](#2-resultado-em-números)
+- [3. Como o trabalho evoluiu](#3-como-o-trabalho-evoluiu)
+- [4. Tratamento passo a passo](#4-tratamento-passo-a-passo)
+- [5. Decisões e por quê](#5-decisões-e-por-quê)
+- [6. O painel (Streamlit)](#6-o-painel-streamlit)
+- [7. O que ainda não foi tratado](#7-o-que-ainda-não-foi-tratado)
+- [8. Como rodar](#8-como-rodar)
+- [9. A pipeline](#9-a-pipeline-pipelinepy)
+- [Equipe](#equipe)
 
 ---
 
@@ -219,9 +245,7 @@ O painel está publicado em [acetechsobral.streamlit.app](https://acetechsobral.
 
 ### 6.4 Versão publicada
 
-O app roda no Streamlit Community Cloud, ligado ao ramo `main` deste repositório: cada push atualiza o painel.
-
-No plano gratuito, o app dorme depois de um tempo sem visitas. Quem abrir nesse momento vê o botão "Yes, get this app back up!" e espera alguns segundos até o painel voltar.
+O app roda no Streamlit Community Cloud, ligado ao ramo `main` deste repositório: cada push atualiza o painel. No plano gratuito, ele dorme depois de um tempo sem visitas (veja o aviso em [Entrega](#entrega)).
 
 ---
 
@@ -243,29 +267,29 @@ Os modelos de previsão de demanda e de alerta de falta de produto, previstos no
 
 ## 8. Como rodar
 
-### No computador
+### 8.1 No computador
 
 Precisa de Python 3.10 ou mais novo (testado com 3.12).
 
-```
+```bash
 pip install -r requirements.txt
-python pipeline.py
+python pipeline.py      # opcional: as bases tratadas já estão em bases/tratadas/
 streamlit run app.py
 ```
 
-O painel abre em `http://localhost:8501`. O segundo comando é opcional: as bases tratadas já estão em `bases/tratadas/`, e, se essa pasta for apagada, o painel gera as bases sozinho na primeira abertura.
+O painel abre em `http://localhost:8501`. Se a pasta `bases/tratadas/` for apagada, o painel gera as bases sozinho na primeira abertura.
 
-### Os notebooks, no Google Colab
+### 8.2 Os notebooks, no Google Colab
 
 1. Salve `bases/bruta/Base_Simulada_TEC_SOBRAL_bruta.xlsx` no seu Google Drive, na pasta `MyDrive/TrabalhoACE_TratamentodeDados`.
-2. Abra o notebook pelo link da tabela [Entrega](#entrega).
+2. Abra o notebook pelo botão **Open in Colab** da tabela [Entrega](#entrega).
 3. Rode as células de cima para baixo (*Ambiente de execução → Executar tudo*). A célula de leitura pede permissão para acessar o Drive.
 
 ---
 
 ## 9. A pipeline (`pipeline.py`)
 
-```
+```bash
 python pipeline.py
 ```
 
@@ -283,7 +307,7 @@ Os CSVs saem em UTF-8 com BOM, para os acentos abrirem certo no Excel.
 
 Para usar outra planilha ou outra pasta de saída:
 
-```
+```bash
 python pipeline.py --planilha caminho/da/planilha.xlsx --saida outra_pasta
 ```
 
