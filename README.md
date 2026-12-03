@@ -2,6 +2,8 @@
 
 Trabalho da **ACE: Análise Inteligente de Dados**, 4º período do curso de Engenharia de Software do Centro Universitário Santo Agostinho (UNIFSA), Teresina, 2026.2. Professora responsável: Ma. Heloisa Guimarães Coelho.
 
+**Integrantes:** Arthur Andrade Lima, Emanuel Cândido da Silva Lima, Iago Franquel Freitas Sousa, João Pedro Melo Xavier e Rainan Araújo Coelho.
+
 Tratamento e análise das abas `produto` e `movimentacao` da base simulada do TEC SOBRAL, sistema web de controle de estoque pensado para a loja Priscila Variedades, de Teresina.
 
 ## Entrega
@@ -295,8 +297,14 @@ python pipeline.py --planilha caminho/da/planilha.xlsx --saida outra_pasta
 
 ## Equipe
 
-- Arthur Andrade Lima
-- Emanuel Cândido da Silva Lima
-- Iago Franquel Freitas Sousa
-- João Pedro Melo Xavier
-- Rainan Araújo Coelho
+Alunos do 4º período de Engenharia de Software da UNIFSA, turma 2026.2.
+
+| | Integrante | GitHub |
+|:---:|---|---|
+| <img src="https://github.com/arthurandrade76.png?size=96" width="48" alt="Arthur Andrade Lima"> | **Arthur Andrade Lima** | [arthurandrade76](https://github.com/arthurandrade76) |
+| <img src="https://github.com/EmanuelCandido.png?size=96" width="48" alt="Emanuel Cândido da Silva Lima"> | **Emanuel Cândido da Silva Lima** | [EmanuelCandido](https://github.com/EmanuelCandido) |
+| <img src="https://github.com/IagoFranquel.png?size=96" width="48" alt="Iago Franquel Freitas Sousa"> | **Iago Franquel Freitas Sousa** | [IagoFranquel](https://github.com/IagoFranquel) |
+| <img src="https://github.com/JoaoPedroXav.png?size=96" width="48" alt="João Pedro Melo Xavier"> | **João Pedro Melo Xavier** | [JoaoPedroXav](https://github.com/JoaoPedroXav) |
+| <img src="https://github.com/RainanCoelho.png?size=96" width="48" alt="Rainan Araújo Coelho"> | **Rainan Araújo Coelho** | [RainanCoelho](https://github.com/RainanCoelho) |
+
+Orientação: Profa. Ma. Heloisa Guimarães Coelho.
