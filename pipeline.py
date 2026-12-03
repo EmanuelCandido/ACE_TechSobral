@@ -1,8 +1,8 @@
 """Pipeline de tratamento das abas `produto` e `movimentacao`.
 
 Repete, na mesma ordem, os passos dos notebooks
-`DocumentoACE_Produto_documentado.ipynb` e
-`DocumentoACE_Movimentacao_documentado.ipynb`, só que lendo a planilha
+`notebooks/DocumentoACE_Produto.ipynb` e
+`notebooks/DocumentoACE_Movimentacao.ipynb`, só que lendo a planilha
 de `bases/bruta/` e salvando o resultado em `bases/tratadas/`.
 
 Uso:
@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -285,6 +286,8 @@ def main() -> None:
     parser.add_argument("--planilha", type=Path, help="planilha bruta (padrão: a de bases/bruta)")
     parser.add_argument("--saida", type=Path, default=PASTA_SAIDA, help="pasta dos arquivos tratados")
     args = parser.parse_args()
+    # O resumo usa "→": sem isto, o Windows quebra ao gravar a saída num arquivo ou pipe.
+    sys.stdout.reconfigure(encoding="utf-8")
 
     relatorio = executar(args.planilha, args.saida)
     for aba in ["produto", "movimentacao"]:

@@ -124,10 +124,16 @@ def barras_horizontais(valores: pd.Series, rotulo_valor) -> None:
 
 
 def matriz_correlacao(df: pd.DataFrame, rotulos: dict[str, str]) -> pd.DataFrame | None:
-    """Correlação de Pearson com rótulos legíveis, ou None se não houver dados para calcular."""
+    """Correlação de Pearson com rótulos legíveis, ou None se não houver dados para calcular.
+
+    Coluna vazia ou sem variação sai da matriz (as correções, por exemplo, não têm preço).
+    """
     if len(df) < 3:
         return None
-    c = df[list(rotulos)].corr()
+    colunas = [col for col in rotulos if df[col].nunique() > 1]
+    if len(colunas) < 2:
+        return None
+    c = df[colunas].corr()
     if c.isna().any().any():
         return None
     return c.rename(index=rotulos, columns=rotulos)

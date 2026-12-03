@@ -130,7 +130,9 @@ with col_d, st.container(border=True):
     matriz = tema.matriz_correlacao(f, rotulos)
     sem_preco = int(f["preco_unitario"].isna().sum())
     nota = None
-    if sem_preco:
+    if sem_preco == len(f):
+        nota = "Nenhuma movimentação filtrada tem preço unitário, então o preço fica fora."
+    elif sem_preco:
         nota = f"{inteiro(sem_preco)} movimentações sem preço ficam fora das relações com o preço."
     if matriz is None:
         tema.titulo_grafico("Correlação entre quantidade, preço e saldo")
